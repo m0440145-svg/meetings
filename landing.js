@@ -147,6 +147,7 @@ html[data-auth=out] body{background:#f9f4ee}
 .lp-foot small{display:block;margin-top:18px;color:#d7c9c2;text-align:center;width:100%}
 .lp-foot .lp-credit{margin-top:14px;padding-top:12px;border-top:1px solid rgba(255,255,255,.14);color:#ffc58a;font:600 14px/1.7 "Amiri","Noto Naskh Arabic","Sakkal Majalla","Traditional Arabic",serif;letter-spacing:.01em}
 .lp-foot .lp-credit::before{content:"✦ ";font-size:10px;opacity:.85}
+.lp-foot .lp-ci-wrap{display:inline-flex;gap:6px;margin-inline-start:6px;vertical-align:middle}
 .lp-foot .lp-lbl{color:#d7c9c2}
 .lp-foot li{overflow-wrap:anywhere}
 .lp .reveal{opacity:0;transform:translateY(14px);transition:opacity .5s ease,transform .5s ease}
@@ -321,7 +322,7 @@ html[data-auth=in] .lp-gate-close{display:none}
         <section class="lp-cta reveal" aria-label="الدخول إلى المنصة"><div><h2>${inApp ? 'مساحة عملك بانتظارك' : 'هل أنت عضو في المجلس أو إحدى اللجان؟'}</h2><p>ادخل لمتابعة اجتماعاتك ومحاضرك ومهامك.</p></div><button class="lp-btn solid" id="lpCta" type="button">${inApp ? 'الدخول إلى المنصة' : 'تسجيل الدخول'}</button></section>
         <section class="lp-sec reveal" id="lp-contact" aria-labelledby="lp-contact-h"><h2 id="lp-contact-h">اتصل بنا</h2><div id="lpContact"></div></section>
       </main>
-      <footer class="lp-foot" id="lp-footer"><div class="lp-foot-in" id="lpFoot"></div><small>© <span id="lpYear"></span> <span data-brand="org_name">جمعية الإحسان للخدمات الاجتماعية</span></small><small class="lp-credit">تصميم الموقع من إعداد محمد ناجي · <a href="tel:+966503829605" dir="ltr">0503829605</a></small></footer>`;
+      <footer class="lp-foot" id="lp-footer"><div class="lp-foot-in" id="lpFoot"></div><small>© <span id="lpYear"></span> <span data-brand="org_name">جمعية الإحسان للخدمات الاجتماعية</span></small><small class="lp-credit">تصميم الموقع من إعداد محمد ناجي · <a href="tel:+966503829605" dir="ltr">0503829605</a><span class="lp-ci-wrap"><a class="lp-ci" href="tel:+966503829605" title="اتصال" aria-label="اتصال على 0503829605"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></a><a class="lp-ci lp-ci-wa" href="https://wa.me/966503829605" target="_blank" rel="noopener" title="واتساب" aria-label="مراسلة واتساب على 0503829605"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 1.8a8.2 8.2 0 1 1-4.3 15.2l-.3-.2-2.9.8.8-2.8-.2-.3A8.2 8.2 0 0 1 12 3.8zM8.6 7.2c-.2 0-.5 0-.7.3-.3.3-1 1-1 2.4s1 2.8 1.2 3c.1.2 2 3.2 5 4.4 2.5 1 3 .8 3.5.7.5 0 1.7-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.4l-1.9-.9c-.3-.1-.5-.1-.7.1l-.9 1.1c-.2.2-.3.2-.6.1-.3-.2-1.2-.5-2.3-1.4-.8-.8-1.4-1.7-1.6-2-.1-.3 0-.4.1-.6l.5-.5.3-.5v-.5l-.9-2.1c-.2-.5-.4-.5-.6-.5h-.5z"/></svg></a></span></small></footer>`;
     document.body.prepend(el);
     el.querySelector('#lpYear').textContent = new Date().getFullYear();
     paintContent(s);

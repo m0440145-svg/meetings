@@ -11,7 +11,12 @@
   <style>html[data-auth=pending] .app-shell{visibility:hidden}
   /* عبارة الإعداد: ثابتة في الكود، خط صغير مميز (خط نسخ/ثلث متوفر في النظام وإلا serif) */
   .site-credit{margin-top:10px;padding-top:8px;border-top:1px dashed #eadfd8;text-align:center;font:600 13px/1.7 "Amiri","Noto Naskh Arabic","Sakkal Majalla","Traditional Arabic",serif;color:#a8461a;letter-spacing:.01em}
-  .site-credit .sc-mark{font-size:10px;opacity:.8;margin-inline-end:2px}</style>
+  .site-credit .sc-mark{font-size:10px;opacity:.8;margin-inline-end:2px}
+  .site-credit .sc-num{color:inherit;font-weight:800;text-decoration:none;border-bottom:1px dotted currentColor;unicode-bidi:isolate;white-space:nowrap}
+  .site-credit .sc-icons{display:inline-flex;gap:5px;margin-inline-start:5px;vertical-align:middle}
+  .site-credit .sc-ci{display:inline-flex;align-items:center;justify-content:center;width:1.6em;height:1.6em;border:1px solid #eadfd8;border-radius:50%;font-size:11px;color:inherit;text-decoration:none;transition:background .2s,color .2s}
+  .site-credit .sc-ci:hover{background:#a8461a;color:#fff;border-color:#a8461a}
+  .site-credit .sc-ci-wa:hover{background:#25d366;border-color:#25d366}</style>
   <link rel="stylesheet" href="styles.css?v=__BUILD__" />
   <link rel="stylesheet" href="theme.css?v=__BUILD__" />
   <link rel="preload" as="script" href="theme.js?v=__BUILD__" />
@@ -91,7 +96,7 @@
         <button class="nav-item" data-view="about">ⓘ <span>عن المنصة</span></button>
         <button class="nav-item" data-view="branding" id="brandingNav" hidden>✎ <span>بيانات المنصة</span></button>
       </nav>
-      <div class="side-foot"><span data-brand="footer_text">الإصدار التجريبي 2.1<br>البيانات محفوظة مركزيًا لجميع الأعضاء</span><div class="site-credit"><span class="sc-mark" aria-hidden="true">✦</span> تصميم الموقع من إعداد محمد ناجي</div></div>
+      <div class="side-foot"><span data-brand="footer_text">الإصدار التجريبي 2.1<br>البيانات محفوظة مركزيًا لجميع الأعضاء</span><div class="site-credit"><span class="sc-mark" aria-hidden="true">✦</span> تصميم الموقع من إعداد محمد ناجي · <a class="sc-num" href="tel:+966503829605" dir="ltr">0503829605</a><span class="sc-icons"><a class="sc-ci" href="tel:+966503829605" title="اتصال" aria-label="اتصال على 0503829605"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></a><a class="sc-ci sc-ci-wa" href="https://wa.me/966503829605" target="_blank" rel="noopener" title="واتساب" aria-label="مراسلة واتساب على 0503829605"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 1.8a8.2 8.2 0 1 1-4.3 15.2l-.3-.2-2.9.8.8-2.8-.2-.3A8.2 8.2 0 0 1 12 3.8zM8.6 7.2c-.2 0-.5 0-.7.3-.3.3-1 1-1 2.4s1 2.8 1.2 3c.1.2 2 3.2 5 4.4 2.5 1 3 .8 3.5.7.5 0 1.7-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.4l-1.9-.9c-.3-.1-.5-.1-.7.1l-.9 1.1c-.2.2-.3.2-.6.1-.3-.2-1.2-.5-2.3-1.4-.8-.8-1.4-1.7-1.6-2-.1-.3 0-.4.1-.6l.5-.5.3-.5v-.5l-.9-2.1c-.2-.5-.4-.5-.6-.5h-.5z"/></svg></a></span></div></div>
     </aside>
 
     <main class="main-area">

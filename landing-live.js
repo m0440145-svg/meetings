@@ -29,6 +29,9 @@
 #landing .lp-top:hover{background:var(--lp-strong);color:#fff}
 #landing .lp-foot .lp-credit a{color:#fff;font-weight:800;text-decoration:none;border-bottom:1px dotted rgba(255,255,255,.6);direction:ltr;unicode-bidi:isolate;white-space:nowrap}
 #landing .lp-foot .lp-credit a:hover{color:#ffc58a;border-color:#ffc58a}
+#landing .lp-foot .lp-credit a.lp-ci{display:inline-flex;align-items:center;justify-content:center;width:1.6em;height:1.6em;border:1px solid rgba(255,255,255,.35);border-radius:50%;font-size:12px;color:#ffc58a;transition:background .2s,color .2s}
+#landing .lp-foot .lp-credit a.lp-ci:hover{background:#ffc58a;color:#3a1d10;border-color:#ffc58a}
+#landing .lp-foot .lp-credit a.lp-ci-wa:hover{background:#25d366;color:#fff;border-color:#25d366}
 #landing .tw-v.tw-on{border-inline-end:2px solid var(--lp-accent);margin-inline-end:-2px;animation:twBlink .6s steps(1) infinite}
 @keyframes twBlink{50%{border-color:transparent}}
 @media(prefers-reduced-motion:reduce){#landing .lp-sec.reveal .lp-card{opacity:1!important}#landing .lp-prog,#landing .lp-top{display:none}}
