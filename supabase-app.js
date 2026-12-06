@@ -107,7 +107,7 @@
     if (btn) {
       btn.innerHTML = `<span class="avatar">${esc((p?.full_name || s.user.email)[0])}</span><span>${esc(p?.full_name || s.user.email)}</span>`;
       btn.title = 'انقر لتسجيل الخروج';
-      btn.onclick = async () => { await db.auth.signOut(); location.reload(); };
+      btn.onclick = async () => { if (!confirm('تسجيل الخروج من المنصة؟')) return; await db.auth.signOut(); location.reload(); };
     }
     return true;
   }
@@ -144,7 +144,7 @@
     if (error) return;
     meetingsCache = data || [];
     renderMeetingsTable();
-    const future = meetingsCache.filter(m => new Date(m.gregorian_date + 'T23:59:59') >= new Date());
+    const future = meetingsCache.filter(m => m.status !== 'مكتمل' && new Date(m.gregorian_date + 'T23:59:59') >= new Date());
     ['#statMeetings', '#homeMeetings'].forEach(id => setText(id, future.length));
     const listHtml = future.slice(0, 5).map(m => `<div class="list-item"><strong>${esc(m.title)}</strong><div class="meta"><span>${esc(m.gregorian_date)}</span><span>${esc(m.start_time?.slice(0, 5) || '')}</span><span>${esc(m.committees?.name || '')}</span></div></div>`).join('') || '<div class="list-item">لا توجد اجتماعات قادمة.</div>';
     setHtml('#upcomingList', listHtml);
@@ -172,7 +172,9 @@
       if (agErr) failures.push('جدول الأعمال');
     }
     for (const file of [...(q('#meetingFiles')?.files || [])]) {
-      const path = `${data.id}/${crypto.randomUUID()}-${file.name}`;
+      // مفاتيح التخزين في Supabase ترفض الحروف غير اللاتينية (أسماء الملفات العربية)، فنحفظ الملف باسم عشوائي ونبقي الاسم الأصلي في جدول attachments
+      const ext = (file.name.match(/\.[A-Za-z0-9]{1,10}$/) || [''])[0];
+      const path = `${data.id}/${crypto.randomUUID()}${ext}`;
       const up = await db.storage.from('meeting-files').upload(path, file);
       const rec = up.error ? up : await db.from('attachments').insert({meeting_id: data.id, file_name: file.name, storage_path: path, mime_type: file.type, size_bytes: file.size, uploaded_by: s.user.id});
       if (rec.error) failures.push(file.name);
@@ -208,10 +210,10 @@
     const options = profiles.map(x => `<option value="${x.id}">${esc(x.full_name || 'عضو')}</option>`).join('');
     window.openModal('مهمة جديدة', `<label>عنوان المهمة<input id="mf_title" /></label><label>المسؤول<select id="mf_assignee"><option value="">غير مسند</option>${options}</select></label><label>تاريخ الاستحقاق<input id="mf_due" type="date" /></label>`, async () => {
       const title = q('#mf_title').value.trim();
-      if (!title) return notify('أدخل عنوان المهمة');
+      if (!title) { notify('أدخل عنوان المهمة'); return false; }
       const s = await session();
       const {error} = await db.from('tasks').insert({title, assignee_id: q('#mf_assignee').value || null, due_date: q('#mf_due').value || null, status: 'جديدة', priority: 'متوسطة', created_by: s.user.id});
-      if (error) return notify('تعذر حفظ المهمة: ' + error.message);
+      if (error) { notify('تعذر حفظ المهمة: ' + error.message); return false; }
       notify('تمت إضافة المهمة');
       loadTasks();
     });
@@ -221,9 +223,9 @@
     if (!window.openModal) return;
     window.openModal('لجنة جديدة', '<label>اسم اللجنة<input id="mf_name" /></label><label>الوصف<input id="mf_desc" /></label>', async () => {
       const name = q('#mf_name').value.trim();
-      if (!name) return notify('أدخل اسم اللجنة');
+      if (!name) { notify('أدخل اسم اللجنة'); return false; }
       const {error} = await db.from('committees').insert({name, description: q('#mf_desc').value});
-      if (error) return notify('تعذر حفظ اللجنة: ' + error.message);
+      if (error) { notify('تعذر حفظ اللجنة: ' + error.message); return false; }
       notify('تمت إضافة اللجنة');
       loadCommittees();
     });
@@ -269,9 +271,9 @@
     const options = profiles.filter(x => x.id !== myId).map(x => `<option value="${x.id}">${esc(x.full_name || 'عضو')}</option>`).join('');
     window.openModal('رسالة جديدة', `<label>إلى<select id="mf_to">${options}</select></label><label>الموضوع<input id="mf_subject" /></label><label>الرسالة<textarea id="mf_body" rows="4"></textarea></label>`, async () => {
       const recipient_id = q('#mf_to').value;
-      if (!recipient_id) return notify('اختر المستلم');
+      if (!recipient_id) { notify('اختر المستلم'); return false; }
       const {error} = await db.from('internal_mail').insert({sender_id: myId, recipient_id, subject: q('#mf_subject').value, body: q('#mf_body').value});
-      if (error) return notify('تعذر إرسال الرسالة: ' + error.message);
+      if (error) { notify('تعذر إرسال الرسالة: ' + error.message); return false; }
       notify('تم إرسال الرسالة');
       loadMail();
     });

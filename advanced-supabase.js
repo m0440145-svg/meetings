@@ -145,13 +145,19 @@
         if (!ms) return toast('تعذر قراءة بيانات الاجتماع');
         const members = (await d.from('committee_members').select('user_id,profiles(id,phone)').eq('committee_id', ms.committee_id)).data || [];
         const u = await U(d);
-        for (const x of members) {
-          await d.from('meeting_invitations').insert({meeting_id, user_id: x.user_id, phone: x.profiles?.phone, status: 'مجدولة', created_by: u.id});
+        // لا نكرر الدعوة لمن دُعي سابقًا عند الضغط على الزر أكثر من مرة
+        const already = new Set(((await d.from('meeting_invitations').select('user_id').eq('meeting_id', meeting_id)).data || []).map(r => r.user_id));
+        const fresh = members.filter(x => !already.has(x.user_id));
+        let failed = 0;
+        for (const x of fresh) {
+          const {error: invErr} = await d.from('meeting_invitations').insert({meeting_id, user_id: x.user_id, phone: x.profiles?.phone, status: 'مجدولة', created_by: u.id});
+          if (invErr) { failed++; continue; }
           if (x.profiles?.phone) await d.from('delivery_jobs').insert({channel: 'whatsapp', recipient: x.profiles.phone, template: 'meeting_invitation', payload: {meeting_id, title: ms.title, date: ms.gregorian_date, time: ms.start_time}, status: 'pending'});
           await d.from('notifications').insert({user_id: x.user_id, title: 'دعوة اجتماع', body: `${ms.title} — ${ms.gregorian_date} ${ms.start_time || ''}`});
         }
-        await log(d, 'إنشاء دعوات الاجتماع', 'meeting', meeting_id, {count: members.length});
-        toast(`تم إنشاء ${members.length} دعوة وإضافتها لطابور الإرسال`);
+        const created = fresh.length - failed;
+        await log(d, 'إنشاء دعوات الاجتماع', 'meeting', meeting_id, {count: created});
+        toast(!members.length ? 'لا يوجد أعضاء في هذه اللجنة' : failed ? `تم إنشاء ${created} دعوة وتعذر ${failed}` : fresh.length ? `تم إنشاء ${created} دعوة وإضافتها لطابور الإرسال` : 'جميع الأعضاء مدعوون مسبقًا');
         load(d);
       } finally {
         btn.disabled = false;
